@@ -1,0 +1,46 @@
+════════════════════════════════════════════════════════════
+Question 3: การสร้าง - Rotary_Dryer System
+Controller: Lag | Analysis & Design Method: Root Locus
+════════════════════════════════════════════════════════════
+
+【 Process Description 】
+
+Product moisture control
+
+Transfer Function:
+  G(s) = 1.17*exp(-14.94*s)/(28.62*s + 1)
+
+MATLAB: tf(1.17, [28.62 1], 'InputDelay', 14.94)
+
+Parameters:
+  • K = 1.17 percent moisture per degC
+  • tau = 28.62 min
+  • theta = 14.94 min
+
+【 Performance Requirements 】
+
+✓ Settling Time (2% band):  <= 286.2 min
+✓ Overshoot:                 <= 14%
+✓ Phase Margin:              >= 59 deg
+✓ Gain Margin:               >= 15 dB
+
+【 Questions 】
+
+1. Design Controller Structure (8 points)
+   • Calculate Lag controller parameters
+   • Select appropriate implementation form
+   • Anti-windup mechanism
+
+2. Simulink Implementation (8 points)
+   • Create complete control loop
+   • Add saturation blocks (0-100%)
+   • Add anti-windup
+   • Add rate limiter (if necessary)
+   • Display and logging
+
+3. Testing and Verification (4 points)
+   • Test step response
+   • Test saturation effect
+   • Test anti-windup
+   • Compare with ideal (no saturation)
+
